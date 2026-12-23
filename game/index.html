@@ -277,14 +277,14 @@ function drivePlayer(k, dt) {
   const boosting = k.boostT > 0;
   const maxFwd = boosting ? 345 : 238;
   const offroad = k.distToCentre > ROAD_HALF;
-  if (down('w', 'arrowup')) k.speed += (boosting ? 330 : 245) * dt;
-  else if (down('s', 'arrowdown')) k.speed -= 300 * dt;
-  else k.speed -= k.speed * 0.55 * dt;                    // coast drag
+  if (down('w', 'arrowup')) k.speed += (boosting ? 350 : 268) * dt;
+  else if (down('s', 'arrowdown')) k.speed -= 320 * dt;
+  else k.speed -= k.speed * 0.45 * dt;                    // coast drag
   if (offroad && !boosting) k.speed -= k.speed * 1.5 * dt; // sand slows you
   k.speed = Math.max(-70, Math.min(offroad && !boosting ? 150 : maxFwd, k.speed));
   const steer = (down('a', 'arrowleft') ? -1 : 0) + (down('d', 'arrowright') ? 1 : 0);
   const grip = Math.min(1, Math.abs(k.speed) / 90);
-  k.angle += steer * 2.65 * grip * dt * (k.speed < 0 ? -1 : 1);
+  k.angle += steer * 2.9 * grip * dt * (k.speed < 0 ? -1 : 1);
 }
 
 function stepKart(k, dt) {
